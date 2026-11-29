@@ -1,5 +1,5 @@
 $ErrorActionPreference = "Stop"
-$root = "d:\website\psminfinity"
+$root = Split-Path -Parent $PSScriptRoot
 $out = Join-Path $root "out"
 $zip = Join-Path $root "psm-infinity-hostinger.zip"
 $stage = Join-Path $root ".hostinger-stage"

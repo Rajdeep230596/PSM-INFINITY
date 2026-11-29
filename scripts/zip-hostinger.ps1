@@ -39,7 +39,13 @@ if (Test-Path $stagedVideo) { Remove-Item $stagedVideo -Force }
 if (Test-Path $zip) { Remove-Item $zip -Force }
 Push-Location $stage
 try {
-  & tar.exe -a -c -f $zip .
+  # Git's tar.exe can shadow the Windows one on PATH and treats the drive letter as a remote host.
+  $windowsTar = Join-Path $env:SystemRoot "System32\tar.exe"
+  if (Test-Path $windowsTar) {
+    & $windowsTar -a -c -f $zip .
+  } else {
+    Compress-Archive -Path (Join-Path $stage "*") -DestinationPath $zip -CompressionLevel Optimal
+  }
 } finally {
   Pop-Location
 }

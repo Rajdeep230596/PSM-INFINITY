@@ -16,25 +16,9 @@
   --header: 80px;
   --safe-top: env(safe-area-inset-top, 0px);
   --header-offset: calc(var(--header) + var(--safe-top));
-  --font-display: "Diastema", var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-display: var(--font-cormorant), Georgia, serif;
   --font-script: "Italianno", cursive;
-  --font-body: var(--font-outfit), "Outfit", system-ui, sans-serif;
-}
-
-@font-face {
-  font-family: "Diastema";
-  src: local("Diastema"), local("Diastema Regular");
-  font-weight: 300 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Diastema";
-  src: local("Diastema Italic");
-  font-weight: 300 700;
-  font-style: italic;
-  font-display: swap;
+  --font-body: var(--font-manrope), system-ui, sans-serif;
 }
 
 @font-face {
@@ -2521,7 +2505,7 @@ html.is-revealed .boot-loader {
 .boot-percent {
   margin: 0 !important;
   padding: 0 !important;
-  font-family: var(--font-outfit), sans-serif;
+  font-family: var(--font-body);
   font-size: 0.68rem;
   font-weight: 400;
   letter-spacing: 0.28em;

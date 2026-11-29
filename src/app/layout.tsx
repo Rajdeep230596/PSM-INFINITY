@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Outfit } from "next/font/google";
+import { Cormorant_Garamond, Manrope } from "next/font/google";
 
 import { AmbientAudio } from "@/components/layout/ambient-audio";
 import { RoutePrefetch } from "@/components/layout/route-prefetch";
@@ -19,15 +19,15 @@ import "./whatsapp.css";
 import "./catalogue-tools.css";
 import "./first-ascent/first-ascent.css";
 
-const outfit = Outfit({
+const manrope = Manrope({
   subsets: ["latin"],
-  variable: "--font-outfit",
+  variable: "--font-manrope",
   display: "swap",
 });
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: ["300", "400", "600"],
+  weight: ["300", "400", "500", "600", "700"],
   style: ["normal", "italic"],
   variable: "--font-cormorant",
   display: "swap",
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${outfit.variable} ${cormorant.variable} is-booting`} data-scroll-behavior="smooth">
+    <html lang="en" className={`${manrope.variable} ${cormorant.variable} is-booting`} data-scroll-behavior="smooth">
       <body>
         <link rel="preload" href={siteImageSrc("/brand/psm-infinity-logo.png")!} as="image" type="image/webp" fetchPriority="high" />
         <script

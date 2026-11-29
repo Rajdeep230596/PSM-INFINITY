@@ -14,8 +14,8 @@
 @source "../second-ascent/**/*.{tsx,ts,jsx,js}";
 
 @theme {
-  --font-sans: var(--font-outfit), "Segoe UI", sans-serif;
-  --font-serif: "Diastema", var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-body);
+  --font-serif: var(--font-display);
   --color-obsidian: #0a0a0b;
 }
 
@@ -284,7 +284,7 @@ html.first-ascent-page .site-footer {
 }
 
 .first-ascent {
-  font-family: var(--font-sans), sans-serif;
+  font-family: var(--font-sans);
   color-scheme: dark;
 }
 
